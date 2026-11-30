@@ -46,6 +46,20 @@
       "sentText": "Enviamos un enlace de restablecimiento a",
       "expires": "El enlace vence en 24 horas.",
       "resend": "Reenviar enlace"
+    },
+    "resetPassword": {
+      "title": "Crea una nueva contraseña",
+      "subtitle": "Usa al menos 8 caracteres.",
+      "password": "Nueva contraseña",
+      "confirm": "Confirmar contraseña",
+      "mismatch": "Las contraseñas no coinciden.",
+      "short": "La contraseña debe tener al menos 8 caracteres.",
+      "submit": "Guardar contraseña",
+      "successTitle": "Contraseña actualizada",
+      "successText": "Ya puedes iniciar sesión con tu nueva contraseña.",
+      "expired": "El enlace venció. Solicita uno nuevo.",
+      "invalid": "El enlace no es válido. Solicita uno nuevo.",
+      "requestNew": "Solicitar un nuevo enlace"
     }
   }
 }
