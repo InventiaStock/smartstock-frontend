@@ -9,7 +9,7 @@ import AuthLayout from '../../../shared/presentation/components/auth-layout.vue'
 import FormField from '../../../shared/presentation/components/form-field.vue'
 import { useIamStore } from '../../application/iam.store.js'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const router = useRouter()
 const store = useIamStore()
 
@@ -17,21 +17,14 @@ const form = reactive({ email: '', password: '' })
 const failed = ref(false)
 const submitted = ref(false)
 
-const isSpanish = computed(() => locale.value.startsWith('es'))
-
-const emailValid = computed(() =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
-)
-
+const emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
 const emailError = computed(() =>
     submitted.value && !emailValid.value ? t('iam.error.email') : ''
 )
 
 const passwordError = computed(() => {
   if (failed.value) return t('iam.signIn.invalidField')
-  return submitted.value && !form.password
-      ? t('iam.error.password')
-      : ''
+  return submitted.value && !form.password ? t('iam.error.password') : ''
 })
 
 async function submit() {
@@ -41,14 +34,8 @@ async function submit() {
   if (!emailValid.value || !form.password) return
 
   const result = await store.signIn(form.email, form.password)
-
   if (result === 'OK') router.push('/dashboard')
   else failed.value = true
-}
-
-function enterDemo(type) {
-  store.startDemoSession(type)
-  router.push('/dashboard')
 }
 </script>
 
@@ -62,11 +49,7 @@ function enterDemo(type) {
     </AlertBanner>
 
     <form novalidate @submit.prevent="submit">
-      <FormField
-          id="email"
-          :label="t('iam.field.email')"
-          :error="emailError"
-      >
+      <FormField id="email" :label="t('iam.field.email')" :error="emailError">
         <InputText
             id="email"
             v-model="form.email"
@@ -79,11 +62,7 @@ function enterDemo(type) {
         />
       </FormField>
 
-      <FormField
-          id="password"
-          :label="t('iam.field.password')"
-          :error="passwordError"
-      >
+      <FormField id="password" :label="t('iam.field.password')" :error="passwordError">
         <InputText
             id="password"
             v-model="form.password"
@@ -108,40 +87,9 @@ function enterDemo(type) {
       />
     </form>
 
-    <div class="demo-access">
-      <p class="ss-muted">
-        {{
-          isSpanish
-              ? 'Acceso de demostración temporal. El inicio de sesión real estará disponible en el Sprint 4.'
-              : 'Temporary demo access. Real sign-in will be available in Sprint 4.'
-        }}
-      </p>
-
-      <Button
-          type="button"
-          class="full"
-          :label="isSpanish
-          ? 'Entrar como demo — Minimarket'
-          : 'Enter demo — Minimarket'"
-          @click="enterDemo('minimarket')"
-      />
-
-      <Button
-          type="button"
-          class="full"
-          outlined
-          :label="isSpanish
-          ? 'Entrar como demo — Bodega'
-          : 'Enter demo — Bodega'"
-          @click="enterDemo('bodega')"
-      />
-    </div>
-
     <p class="switch">
       {{ t('iam.signIn.new') }}
-      <router-link to="/sign-up">
-        {{ t('iam.signIn.create') }}
-      </router-link>
+      <router-link to="/sign-up">{{ t('iam.signIn.create') }}</router-link>
     </p>
   </AuthLayout>
 </template>
@@ -154,16 +102,6 @@ function enterDemo(type) {
 
 .full {
   width: 100%;
-}
-
-.demo-access {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.demo-access p {
-  margin: 0;
 }
 
 .switch {

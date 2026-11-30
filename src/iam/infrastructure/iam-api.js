@@ -24,4 +24,8 @@ export class IamApi extends BaseApi {
     const response = await this.http.post(`${this.authPath}/forgot-password`, { email })
     return response.data
   }
+
+  async resetPassword(token, password) {
+    await this.http.post(`${this.authPath}/reset-password`, { token, password })
+  }
 }

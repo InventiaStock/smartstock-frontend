@@ -21,8 +21,7 @@ export const useIamStore = defineStore('iam', () => {
   const email = ref(saved.email ?? '')
   const businessName = ref(saved.businessName ?? '')
   const businessType = ref(saved.businessType ?? 'minimarket')
-  const isDemo = ref(saved.isDemo === true)
-  const isSignedIn = computed(() => !!token.value || isDemo.value)
+  const isSignedIn = computed(() => !!token.value)
   const loading = ref(false)
 
   function persist() {
@@ -31,12 +30,10 @@ export const useIamStore = defineStore('iam', () => {
       email: email.value,
       businessName: businessName.value,
       businessType: businessType.value,
-      isDemo: isDemo.value,
     }))
   }
 
   function startSession(session) {
-    isDemo.value = false
     token.value = session.token
     email.value = session.email
     businessName.value = session.businessName ?? ''
@@ -44,19 +41,8 @@ export const useIamStore = defineStore('iam', () => {
     persist()
   }
 
-  // Acceso temporal para Sprint 3: API abierta, sin autenticación.
-  function startDemoSession(type = 'minimarket') {
-    token.value = null
-    isDemo.value = true
-    email.value = 'demo@example.com'
-    businessName.value = 'SmartStock Demo'
-    businessType.value = type === 'bodega' ? 'bodega' : 'minimarket'
-    persist()
-  }
-
   function signOut() {
     token.value = null
-    isDemo.value = false
     email.value = ''
     businessName.value = ''
     localStorage.removeItem(STORAGE_KEY)
@@ -94,19 +80,33 @@ export const useIamStore = defineStore('iam', () => {
     }
   }
 
+  async function resetPassword(resetToken, password) {
+    loading.value = true
+    try {
+      await api.resetPassword(resetToken, password)
+      return 'OK'
+    } catch (e) {
+      const code = apiCode(e)
+      return code === 'INVALID_RESET_TOKEN' || code === 'RESET_LINK_EXPIRED'
+          ? code
+          : 'ERROR'
+    } finally {
+      loading.value = false
+    }
+  }
+
   return {
     token,
     email,
     businessName,
     businessType,
-    isDemo,
     isSignedIn,
     loading,
     startSession,
-    startDemoSession,
     signOut,
     signIn,
     signUp,
     requestPasswordReset,
+    resetPassword,
   }
 })

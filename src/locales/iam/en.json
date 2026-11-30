@@ -46,6 +46,20 @@
       "sentText": "We sent a reset link to",
       "expires": "The link expires in 24 hours.",
       "resend": "Resend link"
+    },
+    "resetPassword": {
+      "title": "Create a new password",
+      "subtitle": "Use at least 8 characters.",
+      "password": "New password",
+      "confirm": "Confirm password",
+      "mismatch": "The passwords do not match.",
+      "short": "The password needs at least 8 characters.",
+      "submit": "Save password",
+      "successTitle": "Password updated",
+      "successText": "You can now sign in with your new password.",
+      "expired": "The link has expired. Request a new one.",
+      "invalid": "The link is not valid. Request a new link.",
+      "requestNew": "Request a new link"
     }
   }
 }
